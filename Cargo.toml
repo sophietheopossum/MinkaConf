@@ -65,12 +65,10 @@ minka-ipc = { package = "MinkaIPC", path = "../MinkaIPC" }
 serde_json = { version = "1", features = ["raw_value"] }
 
 [dev-dependencies]
-# For tests only, and both already in the workspace's Cargo.lock. The xcursor
+# For tests only, and already in the workspace's Cargo.lock. The xcursor
 # crate is the compositor's (shojiwm_lib), the judge of the cursor page's own
-# reader on well-formed files (src/xcursor.rs); png is anti-webui-app's, for
-# comparing with the PNGs the QML's script made (an ignored test).
+# reader on well-formed files (src/xcursor.rs).
 xcursor = "0.3.10"
-png = "0.18"
 # For tests only: MinkaIPC's stand-in compositor (its src/fake.rs), which its
 # own tests and the other apps' use too. It is the session every test here
 # that needs a socket talks to.
