@@ -2494,26 +2494,32 @@ pub(crate) mod tests {
         Ok(op.to_owned())
     }
 
-    /// Runs the QML's own code's answers (slice10/oracle/run.js, node)
-    /// against the port: `MINKACONF_ORACLE_CASES` names the cases and
-    /// `MINKACONF_ORACLE_EXPECTED` the QML's answers. Nothing is compared
-    /// while they are not set.
+    /// The worked cases of the displays page and what the QML answered to
+    /// each. On 29/11/2026 the QML's own code (DisplaysPage.qml, run under
+    /// node by slice10/oracle/run.js) was given the cases of
+    /// fixtures/qml-worked-cases.json, and fixtures/qml-worked-expected.json
+    /// is what it answered. The QML was deleted on 5/12/2026, so the two
+    /// files cannot be made again: a new case is a test of its own.
+    const QML_CASES: &str = include_str!("fixtures/qml-worked-cases.json");
+    const QML_ANSWERS: &str = include_str!("fixtures/qml-worked-expected.json");
+
+    /// The port answers each worked case as the QML did.
+    /// `MINKACONF_ORACLE_CASES` and `MINKACONF_ORACLE_EXPECTED` name another
+    /// pair of files to compare instead, which is how the 5,000 random
+    /// cases of slice10/oracle were run.
     #[test]
-    #[ignore = "needs the oracle's files: slice10/spec.md section 9"]
     fn the_qml_oracle_agrees() {
-        let (Some(cases), Some(answers)) = (
-            std::env::var_os("MINKACONF_ORACLE_CASES"),
-            std::env::var_os("MINKACONF_ORACLE_EXPECTED"),
-        ) else {
-            eprintln!(
-                "the_qml_oracle_agrees: MINKACONF_ORACLE_CASES and MINKACONF_ORACLE_EXPECTED are not set, so nothing was compared"
-            );
-            return;
+        let read = |name: &str, kept: &str| -> Vec<Value> {
+            match std::env::var_os(name) {
+                Some(path) => serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap(),
+                None => serde_json::from_str(kept).unwrap(),
+            }
         };
-        let read = |path: &std::ffi::OsStr| -> Vec<Value> {
-            serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()
-        };
-        let (cases, answers) = (read(&cases), read(&answers));
+        let (cases, answers) = (
+            read("MINKACONF_ORACLE_CASES", QML_CASES),
+            read("MINKACONF_ORACLE_EXPECTED", QML_ANSWERS),
+        );
+        assert!(!cases.is_empty());
         assert_eq!(cases.len(), answers.len());
         let mut tally: BTreeMap<String, usize> = BTreeMap::new();
         let mut failures = Vec::new();
