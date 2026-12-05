@@ -1,0 +1,236 @@
+{
+  "outputs": {
+    "DP-1": {
+      "name": "DP-1",
+      "description": "Example Bar 12 (DP-1)",
+      "make": "Example",
+      "model": "Example Bar 12",
+      "serial": "",
+      "connector": "DP-1",
+      "enabled": true,
+      "resolution": {
+        "width": 1920,
+        "height": 515,
+        "refreshRate": 60,
+        "clockKhz": null
+      },
+      "position": {
+        "x": 0,
+        "y": 1944
+      },
+      "scale": 1,
+      "transform": "normal",
+      "availableModes": [
+        {
+          "width": 1920,
+          "height": 515,
+          "refreshRate": 60,
+          "clockKhz": 72500
+        }
+      ],
+      "subpixel": "unknown",
+      "detectedSubpixel": "unknown",
+      "hdrSupported": false,
+      "hdmi": null
+    },
+    "HDMI-A-3": {
+      "name": "HDMI-A-3",
+      "description": "Example TV 43 (HDMI-A-3)",
+      "make": "Example",
+      "model": "Example TV 43",
+      "serial": "",
+      "connector": "HDMI-A-3",
+      "enabled": true,
+      "resolution": {
+        "width": 1920,
+        "height": 1080,
+        "refreshRate": 60,
+        "clockKhz": null
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": 1,
+      "transform": "normal",
+      "availableModes": [
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 60,
+          "clockKhz": 594000
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 50,
+          "clockKhz": 594000
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 30,
+          "clockKhz": 297000
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 29.97,
+          "clockKhz": 296703
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 25,
+          "clockKhz": 297000
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 24,
+          "clockKhz": 297000
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "refreshRate": 23.976,
+          "clockKhz": 296703
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "refreshRate": 59.951,
+          "clockKhz": 241500
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 120,
+          "clockKhz": 297000
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 119.88,
+          "clockKhz": 296703
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 60,
+          "clockKhz": 148500
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 59.94,
+          "clockKhz": 148352
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 50,
+          "clockKhz": 148500
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 30,
+          "clockKhz": 74250
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 24,
+          "clockKhz": 74250
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "refreshRate": 60,
+          "clockKhz": 74250
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "refreshRate": 59.94,
+          "clockKhz": 74176
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "refreshRate": 50,
+          "clockKhz": 74250
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "refreshRate": 50,
+          "clockKhz": 27000
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "refreshRate": 59.94,
+          "clockKhz": 27000
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "refreshRate": 59.94,
+          "clockKhz": 25175
+        }
+      ],
+      "subpixel": "unknown",
+      "detectedSubpixel": "unknown",
+      "hdrSupported": true,
+      "hdmi": {
+        "standard": "HDMI 2.0",
+        "maxTmdsKhz": 600000,
+        "maxBandwidthGbps": 18
+      }
+    },
+    "eDP-1": {
+      "name": "eDP-1",
+      "description": "Example Panel 14 (eDP-1)",
+      "make": "Example",
+      "model": "Example Panel 14",
+      "serial": "",
+      "connector": "eDP-1",
+      "enabled": true,
+      "resolution": {
+        "width": 1920,
+        "height": 1080,
+        "refreshRate": 60,
+        "clockKhz": null
+      },
+      "position": {
+        "x": 192,
+        "y": 1080
+      },
+      "scale": 1.25,
+      "transform": "normal",
+      "availableModes": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 60,
+          "clockKhz": 138500
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "refreshRate": 48,
+          "clockKhz": 110800
+        }
+      ],
+      "subpixel": "unknown",
+      "detectedSubpixel": "unknown",
+      "hdrSupported": false,
+      "hdmi": null
+    }
+  },
+  "usable": {},
+  "insets": {},
+  "layers": []
+}

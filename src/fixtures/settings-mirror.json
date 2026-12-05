@@ -1,0 +1,53 @@
+{
+  "cursor": {
+    "size": 24,
+    "theme": "Adwaita"
+  },
+  "displays": {
+    "DP-1": {
+      "mirror": "eDP-1",
+      "position": {
+        "x": 0,
+        "y": 1944
+      },
+      "scale": 1
+    },
+    "HDMI-A-3": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": 1
+    },
+    "eDP-1": {
+      "position": {
+        "x": 192,
+        "y": 1080
+      },
+      "scale": 1.25
+    }
+  },
+  "input": {
+    "accelProfile": "adaptive",
+    "keyboard": {
+      "layout": "us",
+      "variant": ""
+    },
+    "naturalScroll": false,
+    "pointerAccel": 0,
+    "touchpad": {
+      "disableWhileTyping": false,
+      "naturalScroll": false,
+      "scrollFactor": 1,
+      "scrollMethod": "twoFinger",
+      "tapToClick": true
+    }
+  },
+  "minkaconf": {
+    "snapDisplays": true
+  },
+  "shell": {
+    "layout": "auto",
+    "wallpaper": "/usr/share/wallpapers/sample/contents/images/1920x1080.png"
+  }
+}

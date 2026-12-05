@@ -1,0 +1,326 @@
+{
+  "docked": {
+    "by": "HDMI-A-1",
+    "off": [
+      "eDP-1",
+      "eDP-2"
+    ]
+  },
+  "outputs": {
+    "DP-1": {
+      "availableModes": [
+        {
+          "clockKhz": 72500,
+          "fits10": null,
+          "fits8": null,
+          "height": 515,
+          "refreshRate": 60,
+          "width": 1920
+        }
+      ],
+      "configured": "extend",
+      "connector": "DP-1",
+      "description": "Example Bar 12 (DP-1)",
+      "detectedSubpixel": "unknown",
+      "enabled": true,
+      "forcedOff": null,
+      "hdmi": null,
+      "hdrSupported": false,
+      "keptOn": false,
+      "make": "Example",
+      "mirrorOf": null,
+      "model": "Example Bar 12",
+      "name": "DP-1",
+      "position": {
+        "x": 0,
+        "y": 1944
+      },
+      "resolution": {
+        "clockKhz": null,
+        "height": 515,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "runningMode": {
+        "clockKhz": 72500,
+        "fits10": null,
+        "fits8": null,
+        "height": 515,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "scale": 1,
+      "serial": "",
+      "subpixel": "unknown",
+      "transform": "normal"
+    },
+    "HDMI-A-1": {
+      "availableModes": [
+        {
+          "clockKhz": 594000,
+          "fits10": false,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 60,
+          "width": 3840
+        },
+        {
+          "clockKhz": 594000,
+          "fits10": false,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 50,
+          "width": 3840
+        },
+        {
+          "clockKhz": 297000,
+          "fits10": true,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 30,
+          "width": 3840
+        },
+        {
+          "clockKhz": 296703,
+          "fits10": true,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 29.97,
+          "width": 3840
+        },
+        {
+          "clockKhz": 297000,
+          "fits10": true,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 25,
+          "width": 3840
+        },
+        {
+          "clockKhz": 297000,
+          "fits10": true,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 24,
+          "width": 3840
+        },
+        {
+          "clockKhz": 296703,
+          "fits10": true,
+          "fits8": true,
+          "height": 2160,
+          "refreshRate": 23.976,
+          "width": 3840
+        },
+        {
+          "clockKhz": 241500,
+          "fits10": true,
+          "fits8": true,
+          "height": 1440,
+          "refreshRate": 59.951,
+          "width": 2560
+        },
+        {
+          "clockKhz": 297000,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 120,
+          "width": 1920
+        },
+        {
+          "clockKhz": 296703,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 119.88,
+          "width": 1920
+        },
+        {
+          "clockKhz": 148500,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 60,
+          "width": 1920
+        },
+        {
+          "clockKhz": 148352,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 59.94,
+          "width": 1920
+        },
+        {
+          "clockKhz": 148500,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 50,
+          "width": 1920
+        },
+        {
+          "clockKhz": 74250,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 30,
+          "width": 1920
+        },
+        {
+          "clockKhz": 74250,
+          "fits10": true,
+          "fits8": true,
+          "height": 1080,
+          "refreshRate": 24,
+          "width": 1920
+        },
+        {
+          "clockKhz": 74250,
+          "fits10": true,
+          "fits8": true,
+          "height": 720,
+          "refreshRate": 60,
+          "width": 1280
+        },
+        {
+          "clockKhz": 74176,
+          "fits10": true,
+          "fits8": true,
+          "height": 720,
+          "refreshRate": 59.94,
+          "width": 1280
+        },
+        {
+          "clockKhz": 74250,
+          "fits10": true,
+          "fits8": true,
+          "height": 720,
+          "refreshRate": 50,
+          "width": 1280
+        },
+        {
+          "clockKhz": 27000,
+          "fits10": true,
+          "fits8": true,
+          "height": 576,
+          "refreshRate": 50,
+          "width": 720
+        },
+        {
+          "clockKhz": 27000,
+          "fits10": true,
+          "fits8": true,
+          "height": 480,
+          "refreshRate": 59.94,
+          "width": 720
+        },
+        {
+          "clockKhz": 25175,
+          "fits10": true,
+          "fits8": true,
+          "height": 480,
+          "refreshRate": 59.94,
+          "width": 640
+        }
+      ],
+      "configured": "extend",
+      "connector": "HDMI-A-1",
+      "description": "Example TV 43 (HDMI-A-1)",
+      "detectedSubpixel": "unknown",
+      "enabled": true,
+      "forcedOff": null,
+      "hdmi": {
+        "maxBandwidthGbps": 18,
+        "maxTmdsKhz": 600000,
+        "standard": "HDMI 2.0"
+      },
+      "hdrSupported": true,
+      "keptOn": false,
+      "make": "Example",
+      "mirrorOf": null,
+      "model": "Example TV 43",
+      "name": "HDMI-A-1",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "resolution": {
+        "clockKhz": null,
+        "height": 1080,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "runningMode": {
+        "clockKhz": 148500,
+        "fits10": true,
+        "fits8": true,
+        "height": 1080,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "scale": 1,
+      "serial": "",
+      "subpixel": "unknown",
+      "transform": "normal"
+    },
+    "eDP-1": {
+      "availableModes": [
+        {
+          "clockKhz": 138500,
+          "fits10": null,
+          "fits8": null,
+          "height": 1080,
+          "refreshRate": 60,
+          "width": 1920
+        },
+        {
+          "clockKhz": 110800,
+          "fits10": null,
+          "fits8": null,
+          "height": 1080,
+          "refreshRate": 48,
+          "width": 1920
+        }
+      ],
+      "configured": "disabled",
+      "connector": "eDP-1",
+      "description": "Example Panel 14 (eDP-1)",
+      "detectedSubpixel": "unknown",
+      "enabled": false,
+      "forcedOff": "docked",
+      "hdmi": null,
+      "hdrSupported": false,
+      "keptOn": false,
+      "make": "Example",
+      "mirrorOf": null,
+      "model": "Example Panel 14",
+      "name": "eDP-1",
+      "position": {
+        "x": 192,
+        "y": 1080
+      },
+      "resolution": {
+        "clockKhz": null,
+        "height": 1080,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "runningMode": {
+        "clockKhz": 138500,
+        "fits10": null,
+        "fits8": null,
+        "height": 1080,
+        "refreshRate": 60,
+        "width": 1920
+      },
+      "scale": 1.25,
+      "serial": "",
+      "subpixel": "unknown",
+      "transform": "normal"
+    }
+  },
+  "revision": 6,
+  "tentative": null
+}
