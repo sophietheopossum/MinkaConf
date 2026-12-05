@@ -129,9 +129,11 @@ could land after a newer pick in a window opened since.
 
 ## The QML app
 
-The Quickshell app this crate is the port of is still in this directory
+The Quickshell app this crate is the port of was in this directory
 (`shell.qml`, `modules/`, `services/`, `scripts/` and the `Proustite`
-link) and still installed as `/usr/share/minka/MinkaConf`, until it is
-retired. The package's desktop entry no longer starts it;
-`qs -p /usr/share/minka/MinkaConf` does. It takes no lock, so it opens
-beside the Rust window, and the two then write the same file.
+link) and installed as `/usr/share/minka/MinkaConf`. It was deleted on
+5/12/2026, and the minkade package installs only the desktop entry from
+here. The comments in `src/` cite the QML by file and line
+(`InputPage.qml:95`): each is a line of that tree as it was in MinkaConf's
+commit 9d8be76, the last that holds it
+(`git show 9d8be76:modules/InputPage.qml`).

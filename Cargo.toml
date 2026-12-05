@@ -9,14 +9,14 @@ publish = false
 # under the name it was started as. Nothing is built from here alone.
 #
 # The Quickshell app this crate is the port of (shell.qml, modules/,
-# services/, scripts/) is still beside it and still installed, until it is
-# retired. The desktop entry (dist/MinkaConf.desktop) starts this crate, as
-# `minka-keep --once minkaconf`. All of the crate is this file and src/:
-# packaging/stage-usr.sh installs this directory as
-# /usr/share/minka/MinkaConf, and those two are among the few names it
-# leaves out (its RUST excludes; dist/ is another), so tests and their
-# fixtures stay under src/: a tests/ or fixtures/ directory beside it would
-# be installed.
+# services/, scripts/) was beside it until it was deleted on 5/12/2026. The
+# desktop entry (dist/MinkaConf.desktop) starts this crate, as
+# `minka-keep --once minkaconf`, and is all that packaging/stage-usr.sh
+# installs from this directory. All of the crate is this file and src/. Its
+# tests and their fixtures are under src/ from when stage-usr.sh installed
+# the directory as /usr/share/minka/MinkaConf, leaving out this file and
+# src/ (its RUST excludes) and dist/: a tests/ or fixtures/ directory beside
+# them would have been installed. None would be now.
 [lib]
 name = "minkaconf"
 path = "src/lib.rs"

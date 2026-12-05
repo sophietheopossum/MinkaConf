@@ -1,12 +1,14 @@
 //! MinkaConf, Minka's settings window, on AntiWebUI.
 //!
-//! This crate is the port of the Quickshell app that is still beside it
-//! (`shell.qml`, `modules/`, `services/`, `scripts/`), which is "the QML" in
-//! these comments and stays installed until it is retired. The desktop
+//! This crate is the port of the Quickshell app that was beside it
+//! (`shell.qml`, `modules/`, `services/`, `scripts/`) until it was deleted
+//! on 5/12/2026, which is "the QML" in these comments. A file and line they
+//! cite (`InputPage.qml:95`, `xcursor-previews.py:21`) is of that tree as it
+//! was in MinkaConf's commit 9d8be76, the last that holds it. The desktop
 //! entry (`dist/MinkaConf.desktop`) starts this crate, through
 //! `minka-keep --once`, which keeps what it notes in
 //! `~/.local/state/minka/minkaconf.log`. The port is to look and behave as
-//! the QML does, so the sizes, colours and motion here are the QML's, each
+//! the QML did, so the sizes, colours and motion here are the QML's, each
 //! with the line it comes from.
 //!
 //! The window's frame (`frame.rs`) has the navigation column with its six
