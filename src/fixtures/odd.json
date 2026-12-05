@@ -1,0 +1,17 @@
+{
+  "thermal": {"chassis": "lap", "curve": [40, 55.5, 70.0, null, "max"]},
+  "input": {
+    "touchpad": {"scrollFactor": 1.0, "scrollMethod": "edge", "futureKnob": {"depth": -0.25}},
+    "pointerAccel": -0.35,
+    "keyboard": {"layout": "de", "variant": "neo", "options": ["caps:escape", "compose:ralt"]},
+    "accelProfile": "flat",
+    "naturalScroll": true
+  },
+  "displays": {
+    "eDP-1": {"scale": 2.0, "mirror": null, "hdrMaxLuminance": 600, "hdrMinLuminance": 0.05},
+    "DP-9": {"scale": 1, "enabled": false, "note": "an output that is not plugged in"}
+  },
+  "shell": {"wallpaper": "/srv/pictures/Žluťoučký kůň.png", "layout": "auto"},
+  "zebra": 1e3,
+  "aardvark": -0.0
+}
