@@ -3,8 +3,8 @@ Type=Application
 Name=MinkaConf
 GenericName=Settings
 Comment=Minka desktop settings
-Exec=env QT_QPA_PLATFORM=wayland qs -p /usr/share/minka/MinkaConf
+Exec=/usr/lib/minka/minka-keep --once minkaconf
 Icon=preferences-system
 Terminal=false
-Categories=Settings;DesktopSettings;Qt;
-Keywords=settings;preferences;config;display;scale;mouse;touchpad;minka;
+Categories=Settings;DesktopSettings;
+Keywords=preferences;config;input;mouse;touchpad;keyboard;cursor;displays;monitor;resolution;scale;hdr;layout;desktops;wallpaper;default apps;applications;minka;

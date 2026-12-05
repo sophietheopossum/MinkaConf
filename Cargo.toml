@@ -1,0 +1,77 @@
+[package]
+name = "minkaconf"
+version = "0.1.0"
+edition = "2024"
+description = "MinkaConf: Minka's settings window"
+publish = false
+
+# A library: MinkaDE's one binary (minka/, at the top of the checkout) runs it
+# under the name it was started as. Nothing is built from here alone.
+#
+# The Quickshell app this crate is the port of (shell.qml, modules/,
+# services/, scripts/) is still beside it and still installed, until it is
+# retired. The desktop entry (dist/MinkaConf.desktop) starts this crate, as
+# `minka-keep --once minkaconf`. All of the crate is this file and src/:
+# packaging/stage-usr.sh installs this directory as
+# /usr/share/minka/MinkaConf, and those two are among the few names it
+# leaves out (its RUST excludes; dist/ is another), so tests and their
+# fixtures stay under src/: a tests/ or fixtures/ directory beside it would
+# be installed.
+[lib]
+name = "minkaconf"
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+# MinkaDE's log line (minka-note/, at the top of the checkout): one write(2) each.
+minka-note = { path = "../minka-note" }
+# One window per session ($XDG_RUNTIME_DIR/minkaconf.lock), shared with the
+# other apps (src/instance.rs). The raise that follows a second launch is
+# MinkaIPC's, below.
+minka-instance = { path = "../minka-instance" }
+# What this window must agree on with the compositor's config and the shell:
+# where the settings file is, the config's revision, its defaults, dock names
+# and cursor rules, and how a whole number is written (a file of the config,
+# built there too), the ScreenPad rule, and how `shell.wallpaper` and
+# `workspaces.enabled` are read.
+minka-settings = { path = "../minka-settings" }
+# The settings file is saved whole or not at all (src/store.rs, `replace`):
+# the temporary file beside it, the syncs, the rename and the cleanup are
+# MinkaDE's one save, which MinkaShot saves a shot with as well. std only.
+minka-save = { path = "../minka-save" }
+# The toolkit is MinkaDE's AntiWebUI submodule, so every Minka app builds the
+# same revision. The picture `--shot` writes is anti_webui::app::headless,
+# which needs no feature. `wayland-shell` is for `anti_webui::shell::outputs`,
+# the outputs the layout page's note follows (src/screens.rs), and
+# `shell-apps` for `anti_webui::shell::apps`, the applications the start menu
+# lists, which the default apps page offers (src/mime.rs); the `minka` build
+# has both already, for MinkaShell asks for them too.
+anti-webui = { path = "../AntiWebUI/src/anti-webui", default-features = false, features = ["wayland", "wayland-shell", "shell-apps"] }
+# Material 3 Expressive components in the compact sizes, drawn in MinkaDE's
+# palette, as in every Minka app.
+anti-webui-md3e = { path = "../AntiWebUI/src/anti-webui-md3e" }
+proustite = { path = "../Proustite" }
+# The client of the compositor's IPC socket, which every Minka app shares: it
+# connects, and connects again, on a thread of its own. Its `raise` is how
+# the window comes to the front when MinkaConf is started again.
+minka-ipc = { package = "MinkaIPC", path = "../MinkaIPC" }
+# The settings are kept as the JSON value the file holds, so a key this
+# window does not know is still there when the file is written again.
+# `raw_value` lets the store read each number of the file again from its own
+# digits (store.rs, `exact`). It only adds the RawValue type. Cargo builds
+# one serde_json for the whole `minka` binary, so a feature that changed how
+# numbers are read (`float_roundtrip`) would change it for every crate in
+# it, the compositor's included.
+serde_json = { version = "1", features = ["raw_value"] }
+
+[dev-dependencies]
+# For tests only, and both already in the workspace's Cargo.lock. The xcursor
+# crate is the compositor's (shojiwm_lib), the judge of the cursor page's own
+# reader on well-formed files (src/xcursor.rs); png is anti-webui-app's, for
+# comparing with the PNGs the QML's script made (an ignored test).
+xcursor = "0.3.10"
+png = "0.18"
+# For tests only: MinkaIPC's stand-in compositor (its src/fake.rs), which its
+# own tests and the other apps' use too. It is the session every test here
+# that needs a socket talks to.
+minka-ipc = { package = "MinkaIPC", path = "../MinkaIPC", features = ["fake"] }
