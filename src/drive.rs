@@ -89,14 +89,7 @@ impl Open {
                 .line_height(LineHeight::Normal)
                 .child(content(state))
         });
-        ui.handle_event(WindowEvent::Resized {
-            size,
-            scale: Scale::ONE,
-        });
-        ui.handle_event(WindowEvent::Focused(true));
-        ui.update();
-        ui.animate(Instant::now());
-        ui.update();
+        first_frame(&mut ui, size, Scale::ONE);
         let state = made.get().expect("the root ran");
         let written: Rc<RefCell<Vec<Value>>> = Rc::default();
         let kept = written.clone();
@@ -118,17 +111,11 @@ impl Open {
             crate::frame::root(state)
         });
         let scale = Scale::from_f64(scale);
-        ui.handle_event(WindowEvent::Resized {
-            size: SizeI::new(
-                scale.px(crate::frame::WIDTH as f32),
-                scale.px(height as f32),
-            ),
-            scale,
-        });
-        ui.handle_event(WindowEvent::Focused(true));
-        ui.update();
-        ui.animate(Instant::now());
-        ui.update();
+        let size = SizeI::new(
+            scale.px(crate::frame::WIDTH as f32),
+            scale.px(height as f32),
+        );
+        first_frame(&mut ui, size, scale);
         let state = made.get().expect("the root ran");
         let written: Rc<RefCell<Vec<Value>>> = Rc::default();
         let kept = written.clone();
@@ -292,6 +279,17 @@ impl Open {
         crate::shot::place(&mut self.ui, p);
         self.ui.update();
     }
+}
+
+/// What a window does before its first frame is drawn, in a window of
+/// `size` physical pixels at `scale`.
+pub(crate) fn first_frame(ui: &mut Ui, size: SizeI, scale: Scale) {
+    ui.handle_event(WindowEvent::Resized { size, scale });
+    ui.handle_event(WindowEvent::Focused(true));
+    // A page's text is in the scene from the second update.
+    ui.update();
+    ui.animate(Instant::now());
+    ui.update();
 }
 
 /// The window of `o`, `height` high, at `scale`, as a compositor gives it:

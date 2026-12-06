@@ -394,6 +394,7 @@ fn banner(message: impl Fn() -> Option<String> + Copy + 'static) -> Div {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use crate::drive::{of, quads};
     use anti_webui::core::Ui;
     use anti_webui::core::event::{Key, KeyEvent, Modifiers, NamedKey, PointerButton, WindowEvent};
     use anti_webui::core::geometry::{PointF, RectI, Scale, SizeI};
@@ -531,18 +532,11 @@ pub(crate) mod tests {
     /// What a window does before its first frame is drawn, in a window of
     /// this many logical pixels.
     fn first_frame(ui: &mut Ui, scale: f64, width: i32, height: i32) {
-        ui.handle_event(WindowEvent::Resized {
-            size: SizeI::new(
-                (width as f64 * scale).round() as i32,
-                (height as f64 * scale).round() as i32,
-            ),
-            scale: Scale::from_f64(scale),
-        });
-        ui.handle_event(WindowEvent::Focused(true));
-        // A page's text is in the scene from the second update.
-        ui.update();
-        ui.animate(Instant::now());
-        ui.update();
+        let size = SizeI::new(
+            (width as f64 * scale).round() as i32,
+            (height as f64 * scale).round() as i32,
+        );
+        crate::drive::first_frame(ui, size, Scale::from_f64(scale));
     }
 
     /// Whether a change took so little time that a frame a while after it
@@ -553,24 +547,8 @@ pub(crate) mod tests {
         after.duration_since(before) <= Duration::from_millis(3)
     }
 
-    /// The boxes of a scene and of the layers in it (a page scrolls, so it
-    /// is one), where they are in the window.
-    fn quads(scene: &Scene) -> Vec<Quad> {
-        let mut all = Vec::new();
-        for p in &scene.primitives {
-            match p {
-                Primitive::Quad(q) => all.push(q.clone()),
-                Primitive::Layer(l) => all.extend(quads(&l.content).into_iter().map(|mut q| {
-                    q.rect = q.rect.translate(l.origin.x, l.origin.y);
-                    q
-                })),
-                _ => {}
-            }
-        }
-        all
-    }
-
-    /// The same for runs of text: each with where its first glyph starts.
+    /// The runs of text of a scene and of the layers in it (a page scrolls,
+    /// so it is one), each with where its first glyph starts in the window.
     fn runs(scene: &Scene) -> Vec<(GlyphRun, f32, f32)> {
         let mut all = Vec::new();
         for p in &scene.primitives {
@@ -591,15 +569,6 @@ pub(crate) mod tests {
             }
         }
         all
-    }
-
-    /// The boxes of a token's colour.
-    fn of(scene: &Scene, hex: u32) -> Vec<RectI> {
-        quads(scene)
-            .into_iter()
-            .filter(|q| q.background == color(hex).snapped() && !q.rect.is_empty())
-            .map(|q| q.rect)
-            .collect()
     }
 
     /// The runs of text of a token's colour at a physical font size.
