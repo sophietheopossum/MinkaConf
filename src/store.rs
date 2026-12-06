@@ -955,18 +955,20 @@ pub(crate) mod tests {
     /// outside ASCII, and keys out of order.
     const ODD: &str = include_str!("fixtures/odd.json");
 
-    /// A directory of its own for one test, removed when the test is done.
-    /// It is under the system's temporary directory and named after the
-    /// process and the test, so no test ever names a file of anyone's.
-    pub(crate) struct Scratch(pub PathBuf);
+    /// A directory of its own for one test, removed when the test is done,
+    /// whatever permission the test left it with: MinkaIPC's, under the
+    /// system's temporary directory and named after MinkaConf, the process
+    /// and the test, so no test ever names a file of anyone's. Its path is
+    /// `.0` and what is in it `names()`, through MinkaIPC's.
+    pub(crate) struct Scratch {
+        dir: minka_ipc::fake::Scratch,
+    }
 
     impl Scratch {
         pub(crate) fn new(name: &str) -> Scratch {
-            let dir =
-                std::env::temp_dir().join(format!("minkaconf-test-{}-{name}", std::process::id()));
-            let _ = std::fs::remove_dir_all(&dir);
-            std::fs::create_dir_all(&dir).unwrap();
-            Scratch(dir)
+            Scratch {
+                dir: minka_ipc::fake::Scratch::new("minkaconf-test", name),
+            }
         }
 
         /// The settings file of this test, holding `text`.
@@ -975,23 +977,13 @@ pub(crate) mod tests {
             std::fs::write(&path, text).unwrap();
             path
         }
-
-        /// What is in the directory, hidden files too.
-        fn names(&self) -> Vec<String> {
-            let mut names: Vec<String> = std::fs::read_dir(&self.0)
-                .unwrap()
-                .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
-                .collect();
-            names.sort();
-            names
-        }
     }
 
-    impl Drop for Scratch {
-        fn drop(&mut self) {
-            // A test may have taken the directory's write permission away.
-            let _ = std::fs::set_permissions(&self.0, Permissions::from_mode(0o700));
-            let _ = std::fs::remove_dir_all(&self.0);
+    impl std::ops::Deref for Scratch {
+        type Target = minka_ipc::fake::Scratch;
+
+        fn deref(&self) -> &minka_ipc::fake::Scratch {
+            &self.dir
         }
     }
 

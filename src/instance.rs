@@ -132,7 +132,7 @@ mod tests {
     use crate::ipc::tests::{socket_in, wait};
     use crate::store::Store;
     use crate::store::tests::Scratch;
-    use minka_ipc::fake::Fake;
+    use minka_ipc::fake::{Fake, assert_raised, raise_session};
     use serde_json::{Value, json};
     use std::cell::Cell;
     use std::ffi::OsString;
@@ -220,38 +220,10 @@ mod tests {
         assert_eq!(claims.get(), 1);
     }
 
-    /// A session with a MinkaConf window, focused or not, beside another
-    /// app's, which is focused when MinkaConf's is not.
+    /// A session with a MinkaConf window, w7, focused or not, beside
+    /// another app's, which is focused when MinkaConf's is not.
     fn session(focused: bool) -> impl Fn(&Value) -> Option<Value> + Send + 'static {
-        move |request| match request["method"].as_str() {
-            Some("workspaces.get") => Some(json!({ "result": {
-                "currentMonitor": "eDP-1",
-                "monitors": [{ "name": "eDP-1", "workspaces": [{ "index": 1, "windows": [
-                    { "id": "w1", "appId": "firefox", "title": "Mozilla Firefox",
-                      "focused": !focused, "minimized": false },
-                    { "id": "w7", "appId": frame::APP_ID, "title": frame::TITLE,
-                      "focused": focused, "minimized": false },
-                ] }] }],
-            } })),
-            // A command's answer has no result.
-            Some("windows.activate") => Some(json!({})),
-            _ => Some(json!({ "error": "unknown method" })),
-        }
-    }
-
-    /// What a raise sends: both requests on one connection, the second for
-    /// MinkaConf's window.
-    fn assert_raised(received: &[(usize, Value)], connection: usize) {
-        assert_eq!(received.len(), 2, "{received:?}");
-        assert_eq!((received[0].0, received[1].0), (connection, connection));
-        assert_eq!(
-            received[0].1,
-            json!({ "id": 1, "method": "workspaces.get", "params": {} })
-        );
-        assert_eq!(
-            received[1].1,
-            json!({ "id": 2, "method": "windows.activate", "params": { "windowId": "w7" } })
-        );
+        raise_session(frame::APP_ID, frame::TITLE, focused)
     }
 
     #[test]
@@ -260,7 +232,7 @@ mod tests {
         let raised = raise_window(&server.socket);
         assert_eq!(raised.as_ref().unwrap(), &Raise::Activate("w7".into()));
         assert_eq!(trouble(&raised), None);
-        assert_raised(&server.received(), 1);
+        assert_raised(&server.received(), 1, "w7");
     }
 
     #[test]
@@ -492,7 +464,7 @@ mod tests {
         );
         assert!(!said.contains("not used"), "{said}");
         wait("the raise", || server.received().len() >= 2);
-        assert_raised(&server.received(), 1);
+        assert_raised(&server.received(), 1, "w7");
 
         // One with options is turned away as well, and says they were not
         // used; its settings file is never made.
@@ -508,7 +480,7 @@ mod tests {
         );
         assert!(!named.exists());
         wait("the second raise", || server.received().len() >= 4);
-        assert_raised(&server.received()[2..], 2);
+        assert_raised(&server.received()[2..], 2, "w7");
 
         assert_eq!(holder.close(), Some(0));
     }
@@ -551,7 +523,7 @@ mod tests {
         let (status, said) = launch(&runtime, &[]);
         assert_eq!(status, Some(0), "{said}");
         wait("the raise", || server.received().len() >= 2);
-        assert_raised(&server.received(), 1);
+        assert_raised(&server.received(), 1, "w7");
         assert_eq!(holder.close(), Some(0));
     }
 }
