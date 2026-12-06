@@ -636,20 +636,30 @@ fn write_with(shot: &Shot, var: impl Fn(&str) -> Option<OsString>) -> Result<(),
         let wanted = shot.act;
         let failed: Rc<Cell<Option<String>>> = Rc::default();
         let failure = failed.clone();
-        headless::render_with_popups_rgba(
-            width,
-            height,
-            scale,
-            move || displays_view(state, store, options, select.as_deref(), &made),
-            move |ui| {
-                if let (Some(app), Some(wanted)) = (app.get(), wanted)
-                    && let Err(why) = act(ui, app, wanted)
-                {
-                    failure.set(Some(why));
+        let view = move || displays_view(state, store, options, select.as_deref(), &made);
+        let drive = move |ui: &mut Ui| {
+            if let (Some(app), Some(wanted)) = (app.get(), wanted)
+                && let Err(why) = act(ui, app, wanted)
+            {
+                failure.set(Some(why));
+            }
+        };
+        let drawn = if wanted == Some(DisplaysAct::Countdown) {
+            // A moment: three seconds in, and a second of frames on, which the dialog opens in.
+            headless::render_driven_rgba(width, height, scale, view, move |ui| {
+                drive(ui);
+                let start = Instant::now();
+                for frame in 1..=60 {
+                    let now = start + Duration::from_millis(16 * frame);
+                    ui.animate(now);
+                    ui.update();
+                    ui.paint(now);
                 }
-            },
-        )
-        .and_then(|rgba| match failed.take() {
+            })
+        } else {
+            headless::render_with_popups_rgba(width, height, scale, view, drive)
+        };
+        drawn.and_then(|rgba| match failed.take() {
             Some(why) => Err(why.into()),
             None => Ok(rgba),
         })
