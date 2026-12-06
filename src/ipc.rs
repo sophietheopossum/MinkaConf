@@ -434,7 +434,7 @@ pub(crate) mod tests {
     use crate::state::{Options, Page};
     use crate::store::tests::Scratch;
     use crate::store::{Refused, Store};
-    use minka_ipc::fake::{Fake, until};
+    use minka_ipc::fake::Fake;
     use serde_json::json;
     use std::fs::Permissions;
     use std::os::unix::fs::PermissionsExt;
@@ -484,14 +484,9 @@ pub(crate) mod tests {
         link.pending.borrow().is_empty()
     }
 
-    /// Lets what has come from the socket's thread reach this one, until
-    /// `done` says so. A test fails if that takes ten seconds.
-    pub(crate) fn wait(what: &str, mut done: impl FnMut() -> bool) {
-        until(what, || {
-            anti_webui::core::channel::pump();
-            done()
-        });
-    }
+    // How a test lets what has come from the socket's thread reach this
+    // one, until `done` says so. It fails if that takes ten seconds.
+    pub(crate) use anti_webui::app::headless::pump_until as wait;
 
     /// A window's state over `store`, linked to the socket at `socket`.
     fn linked(store: Store, socket: Option<&Path>, no_apply: bool) -> (AppState, Rc<Link>) {

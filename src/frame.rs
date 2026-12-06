@@ -395,10 +395,14 @@ fn banner(message: impl Fn() -> Option<String> + Copy + 'static) -> Div {
 pub(crate) mod tests {
     use super::*;
     use crate::drive::{of, quads};
+    // Each run of text of a scene and of the layers in it (a page scrolls,
+    // so it is one) as `runs`, with where its first glyph starts in the
+    // window.
+    use anti_webui::app::headless::{first_glyphs as runs, press_key, spread};
     use anti_webui::core::Ui;
-    use anti_webui::core::event::{Key, KeyEvent, Modifiers, NamedKey, PointerButton, WindowEvent};
+    use anti_webui::core::event::{Modifiers, NamedKey, PointerButton, WindowEvent};
     use anti_webui::core::geometry::{PointF, RectI, Scale, SizeI};
-    use anti_webui::core::scene::{GlyphRun, Primitive, Quad, Scene};
+    use anti_webui::core::scene::{GlyphRun, Quad, Scene};
     use std::cell::Cell;
     use std::rc::Rc;
     use std::time::{Duration, Instant};
@@ -490,16 +494,7 @@ pub(crate) mod tests {
         }
 
         fn key(&mut self, key: NamedKey) {
-            for pressed in [true, false] {
-                self.ui.handle_event(WindowEvent::Key(KeyEvent {
-                    key: Key::Named(key),
-                    text: None,
-                    modifiers: Modifiers::default(),
-                    pressed,
-                    repeat: false,
-                }));
-            }
-            self.ui.update();
+            press_key(&mut self.ui, key);
         }
 
         /// What is painted now, with no frame played first.
@@ -545,30 +540,6 @@ pub(crate) mod tests {
     /// and ends is looked at.
     fn brisk((before, after): (Instant, Instant)) -> bool {
         after.duration_since(before) <= Duration::from_millis(3)
-    }
-
-    /// The runs of text of a scene and of the layers in it (a page scrolls,
-    /// so it is one), each with where its first glyph starts in the window.
-    fn runs(scene: &Scene) -> Vec<(GlyphRun, f32, f32)> {
-        let mut all = Vec::new();
-        for p in &scene.primitives {
-            match p {
-                Primitive::Glyphs(g) => {
-                    let (x, y) = g
-                        .glyphs
-                        .first()
-                        .map_or((0.0, 0.0), |first| (first.x, first.y));
-                    all.push((g.clone(), x, y));
-                }
-                Primitive::Layer(l) => all.extend(
-                    runs(&l.content)
-                        .into_iter()
-                        .map(|(g, x, y)| (g, x + l.origin.x as f32, y + l.origin.y as f32)),
-                ),
-                _ => {}
-            }
-        }
-        all
     }
 
     /// The runs of text of a token's colour at a physical font size.
@@ -647,17 +618,6 @@ pub(crate) mod tests {
             .collect();
         assert_eq!(found.len(), 1, "runs of #{hex:06x} at {size} in the column");
         found.remove(0)
-    }
-
-    /// How uneven a run's letters are set: the widest step from one glyph
-    /// to the next, less the narrowest. Nothing in a monospace font, and
-    /// pixels in a proportional one.
-    pub(crate) fn spread(run: &GlyphRun) -> f32 {
-        let steps: Vec<f32> = run.glyphs.windows(2).map(|g| g[1].x - g[0].x).collect();
-        assert!(steps.len() > 3, "{} glyphs", run.glyphs.len());
-        let widest = steps.iter().copied().fold(f32::MIN, f32::max);
-        let narrowest = steps.iter().copied().fold(f32::MAX, f32::min);
-        widest - narrowest
     }
 
     #[test]

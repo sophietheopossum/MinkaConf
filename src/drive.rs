@@ -6,11 +6,12 @@ use crate::ipc::{Applied, Failed, READS, Reply, applied_of};
 use crate::state::{AppState, Options, Page};
 use crate::store::Store;
 use crate::theme::*;
+use anti_webui::app::headless::{filled, popups_shown, press_key};
 use anti_webui::core::Ui;
-use anti_webui::core::event::{Key, KeyEvent, Modifiers, NamedKey, PointerButton, WindowEvent};
+use anti_webui::core::event::{Modifiers, NamedKey, PointerButton, WindowEvent};
 use anti_webui::core::geometry::{PointF, RectI, Scale, SizeI};
-use anti_webui::core::platform::{PlatformRequest, PopupParams};
-use anti_webui::core::scene::{GlyphRun, Primitive, Quad, Scene};
+use anti_webui::core::platform::PopupParams;
+use anti_webui::core::scene::{Primitive, Quad, Scene};
 use anti_webui::prelude::*;
 use serde_json::Value;
 use std::cell::{Cell, RefCell};
@@ -18,6 +19,15 @@ use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
+
+// The toolkit's, by the names the tests here know them by: what a window
+// does before its first frame is drawn (a page's text is in the scene from
+// its second update), the boxes of a scene and of its layers where they are
+// in the window, and their runs of text, where they are in their layers
+// (`runs`) or in the window (`placed_runs`).
+pub(crate) use anti_webui::app::headless::{
+    first_frame, glyph_runs as runs, placed_glyph_runs as placed_runs, quads,
+};
 
 /// How wide a row is on a page of the window at its first size: 780, less
 /// the column of 172 (frame.rs, `SIDEBAR_W`) and the page's margins of 16
@@ -162,16 +172,7 @@ impl Open {
     }
 
     pub(crate) fn key(&mut self, key: NamedKey) {
-        for pressed in [true, false] {
-            self.ui.handle_event(WindowEvent::Key(KeyEvent {
-                key: Key::Named(key),
-                text: None,
-                modifiers: Modifiers::default(),
-                pressed,
-                repeat: false,
-            }));
-        }
-        self.ui.update();
+        press_key(&mut self.ui, key);
     }
 
     /// A turn of the wheel at (x, y): `up` away from the user.
@@ -263,15 +264,7 @@ impl Open {
 
     /// The popups asked for since the last look.
     pub(crate) fn popups(&mut self) -> Vec<PopupParams> {
-        self.ui.update();
-        self.ui
-            .take_requests()
-            .into_iter()
-            .filter_map(|r| match r {
-                PlatformRequest::ShowPopup(p) => Some(p),
-                _ => None,
-            })
-            .collect()
+        popups_shown(&mut self.ui)
     }
 
     /// Shows the menu asked for as a platform would, below its field.
@@ -279,17 +272,6 @@ impl Open {
         crate::shot::place(&mut self.ui, p);
         self.ui.update();
     }
-}
-
-/// What a window does before its first frame is drawn, in a window of
-/// `size` physical pixels at `scale`.
-pub(crate) fn first_frame(ui: &mut Ui, size: SizeI, scale: Scale) {
-    ui.handle_event(WindowEvent::Resized { size, scale });
-    ui.handle_event(WindowEvent::Focused(true));
-    // A page's text is in the scene from the second update.
-    ui.update();
-    ui.animate(Instant::now());
-    ui.update();
 }
 
 /// The window of `o`, `height` high, at `scale`, as a compositor gives it:
@@ -302,71 +284,12 @@ pub(crate) fn rescale(o: &mut Open, scale: Scale, height: i32) {
     o.ui.update();
 }
 
-/// The runs of text of a scene and of its layers, where they are in the
-/// window: [`runs`] leaves a scrolled layer's where they are in it.
-pub(crate) fn placed_runs(scene: &Scene) -> Vec<GlyphRun> {
-    fn of(scene: &Scene, dx: f32, dy: f32, all: &mut Vec<GlyphRun>) {
-        for p in &scene.primitives {
-            match p {
-                Primitive::Glyphs(g) => {
-                    let mut g = g.clone();
-                    for glyph in &mut g.glyphs {
-                        glyph.x += dx;
-                        glyph.y += dy;
-                    }
-                    all.push(g);
-                }
-                Primitive::Layer(l) => of(
-                    &l.content,
-                    dx + l.origin.x as f32,
-                    dy + l.origin.y as f32,
-                    all,
-                ),
-                _ => {}
-            }
-        }
-    }
-    let mut all = Vec::new();
-    of(scene, 0.0, 0.0, &mut all);
-    all
-}
-
 /// Opens the dropdown that has the keyboard with Down, and shows its menu.
 pub(crate) fn open_by_keys(o: &mut Open) {
     o.key(NamedKey::ArrowDown);
     let shown = o.popups();
     assert_eq!(shown.len(), 1, "the menu");
     o.place(&shown[0]);
-}
-
-/// The boxes of a scene and of the layers in it, where they are in the
-/// window.
-pub(crate) fn quads(scene: &Scene) -> Vec<Quad> {
-    let mut all = Vec::new();
-    for p in &scene.primitives {
-        match p {
-            Primitive::Quad(q) => all.push(q.clone()),
-            Primitive::Layer(l) => all.extend(quads(&l.content).into_iter().map(|mut q| {
-                q.rect = q.rect.translate(l.origin.x, l.origin.y);
-                q
-            })),
-            _ => {}
-        }
-    }
-    all
-}
-
-/// The runs of text of a scene and of its layers.
-pub(crate) fn runs(scene: &Scene) -> Vec<GlyphRun> {
-    let mut all = Vec::new();
-    for p in &scene.primitives {
-        match p {
-            Primitive::Glyphs(g) => all.push(g.clone()),
-            Primitive::Layer(l) => all.extend(runs(&l.content)),
-            _ => {}
-        }
-    }
-    all
 }
 
 /// The colour a box's border is painted in: none when it has no width,
@@ -400,11 +323,7 @@ pub(crate) fn shader_rects(scene: &Scene) -> Vec<RectI> {
 
 /// The boxes of a token's colour, as they are painted.
 pub(crate) fn of(scene: &Scene, hex: u32) -> Vec<RectI> {
-    quads(scene)
-        .into_iter()
-        .filter(|q| q.background == color(hex).snapped() && !q.rect.is_empty())
-        .map(|q| q.rect)
-        .collect()
+    filled(scene, color(hex))
 }
 
 /// The glyphs `line` is drawn with in monospace at `size`, alone in a

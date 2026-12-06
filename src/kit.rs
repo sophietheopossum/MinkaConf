@@ -1450,7 +1450,7 @@ mod tests {
             )
         });
         let scene = o.settle();
-        let spread = crate::frame::tests::spread;
+        let spread = anti_webui::app::headless::spread;
         let of_length = |n: usize| -> Vec<GlyphRun> {
             runs(&scene)
                 .into_iter()
