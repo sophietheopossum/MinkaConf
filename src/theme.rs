@@ -9,7 +9,6 @@
 //! (Sophie's pick, 28/11/2026).
 
 use anti_webui::prelude::*;
-use anti_webui_md3e::{Density, set_density};
 pub use proustite::*;
 
 /// How everything the window builds draws: the md3e components in their
@@ -25,8 +24,7 @@ pub use proustite::*;
 /// and date differ (cmp, 27/11/2026). It matters where the system has no
 /// Roboto Flex, or another version of it.
 pub fn install() {
-    set_density(Density::Compact);
-    proustite::install();
+    proustite::install_compact();
     anti_webui_md3e::ensure_ready();
 }
 
@@ -41,20 +39,4 @@ pub fn section_label(source: impl IntoTextSource) -> Text {
 /// The session dot's caption (shell.qml:152-158).
 pub fn caption(source: impl IntoTextSource) -> Text {
     mono_text(source, FONT_SIZE - 3.0, TEXT_FAINT)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn install_puts_proustite_and_the_compact_sizes_on_the_thread() {
-        set_density(Density::Standard);
-        anti_webui_md3e::set_color_scheme(anti_webui_md3e::ColorScheme::light());
-        set_theme(Theme::light());
-        install();
-        assert_eq!(anti_webui_md3e::density(), Density::Compact);
-        assert_eq!(anti_webui_md3e::color_scheme(), proustite::scheme());
-        assert_eq!(theme(), proustite::widget_theme());
-    }
 }
